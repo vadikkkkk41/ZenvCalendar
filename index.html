@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#061A14">
+
+    <title>ZenvCalendar | ZENVORT Technologies</title>
+
+    <!-- Іконка ZenvCalendar -->
+    <link rel="icon" type="image/jpeg" href="zenvCalendar.jpg">
+
+    <!-- Стилі -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">ZENV<span>ORT</span></div>
+        <div class="product-name">ZenvCalendar</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Твій час. Твої плани.</h1>
+            <p>Організовуй кожен день разом із ZenvCalendar.</p>
+        </section>
+
+        <section class="calendar">
+
+            <div class="calendar-top">
+                <button id="prevMonth">‹</button>
+                <h2 id="monthYear"></h2>
+                <button id="nextMonth">›</button>
+            </div>
+
+            <div class="view-controls">
+                <button class="view-btn active" data-view="month">Місяць</button>
+                <button class="view-btn" data-view="week">Тиждень</button>
+                <button class="view-btn" data-view="day">День</button>
+                <button class="view-btn" data-view="year">Рік</button>
+            </div>
+
+            <div class="weekdays">
+                <div>Пн</div>
+                <div>Вт</div>
+                <div>Ср</div>
+                <div>Чт</div>
+                <div>Пт</div>
+                <div>Сб</div>
+                <div>Нд</div>
+            </div>
+
+            <div id="calendarDays" class="days"></div>
+
+        </section>
+
+        <section class="events">
+            <h2>Мої події</h2>
+
+            <div id="selectedDateLabel"></div>
+            <div id="eventList"></div>
+
+            <button id="addEvent" class="add-button">
+                + Додати подію
+            </button>
+        </section>
+
+        <section class="holidays">
+            <h2>🇺🇦 Свята України</h2>
+            <div id="holidayList"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2026 ZENVORT Technologies
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

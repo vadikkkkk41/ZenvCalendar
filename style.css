@@ -1,0 +1,436 @@
+
+/* ========================================
+   ZENVORT TECHNOLOGIES — ZENVCALENDAR
+   Emerald Dark Design
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #030B08;
+    --surface: #0A2016;
+    --surface-light: #123725;
+    --emerald: #159D60;
+    --emerald-bright: #27E18A;
+    --emerald-light: #55F5A5;
+    --text: #E8FFF1;
+    --muted: #9BBEAA;
+    --border: #216B46;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 50% 0%, #124832 0%, transparent 48%),
+        linear-gradient(135deg, #061A14, var(--background) 75%);
+}
+
+/* HEADER */
+
+.header {
+    min-height: 78px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: rgba(5, 25, 17, 0.9);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--emerald-bright);
+    text-shadow: 0 0 15px var(--emerald);
+}
+
+.product-name {
+    color: var(--emerald-bright);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: min(950px, 100% - 40px);
+    margin: 50px auto;
+}
+
+/* WELCOME */
+
+.welcome {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.welcome h1 {
+    font-size: 38px;
+    margin-bottom: 13px;
+    color: var(--text);
+    text-shadow: 0 0 25px rgba(25, 200, 121, 0.2);
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* CALENDAR AND EVENTS */
+
+.calendar,
+.events,
+.holidays {
+    background: linear-gradient(145deg, #102D20, #091D14);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(20, 170, 100, 0.07);
+}
+
+/* MONTH NAVIGATION */
+
+.calendar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.calendar-top h2 {
+    color: #45E99B;
+    font-size: 25px;
+    text-align: center;
+}
+
+.calendar-top button {
+    min-width: 58px;
+    background: #164A32;
+    color: #7FFFC0;
+    border: 1px solid #267D50;
+    border-radius: 12px;
+    padding: 8px 18px;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calendar-top button:hover {
+    background: #1B8050;
+    box-shadow: 0 0 15px rgba(25, 200, 121, 0.3);
+}
+
+/* VIEW TABS */
+
+.view-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.view-btn {
+    padding: 11px 22px;
+    border: 1px solid #267D50;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #102F20, #0A2016);
+    color: #A8DCC0;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.view-btn:hover {
+    background: #164A32;
+    color: white;
+    border-color: #39D98B;
+    box-shadow: 0 0 14px rgba(39, 225, 138, 0.2);
+    transform: translateY(-2px);
+}
+
+.view-btn.active {
+    background: linear-gradient(135deg, #159D60, #087442);
+    color: white;
+    border-color: #55F5A5;
+    box-shadow: 0 0 17px rgba(25, 200, 121, 0.25);
+}
+
+/* WEEKDAYS AND DAYS */
+
+.weekdays,
+.days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 9px;
+    text-align: center;
+}
+
+.weekdays {
+    color: #5AEBA5;
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+.days div {
+    min-height: 58px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #143725;
+    border: 1px solid rgba(49, 139, 91, 0.2);
+    border-radius: 11px;
+    color: #E0F8E9;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.days div:hover {
+    background: #205C3D;
+    border-color: #39D98B;
+    transform: translateY(-2px);
+}
+
+.days .today {
+    background: linear-gradient(135deg, #0C9958, #087444);
+    border: 1px solid #55F5A5;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 16px rgba(25, 200, 121, 0.3);
+}
+
+.days .empty {
+    background: transparent;
+    border: none;
+    cursor: default;
+}
+
+/* EVENTS */
+
+.events h2,
+.holidays h2 {
+    color: #45E99B;
+    margin-bottom: 18px;
+}
+
+#selectedDateLabel {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+#eventList {
+    color: #B5D9C2;
+}
+
+.add-button {
+    background: linear-gradient(135deg, #159D60, #087442);
+    color: white;
+    border: 1px solid #38D98A;
+    padding: 14px 22px;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 16px;
+    box-shadow: 0 0 18px rgba(25, 200, 121, 0.15);
+    transition: 0.2s;
+}
+
+.add-button:hover {
+    background: linear-gradient(135deg, #20C77B, #0B9655);
+    transform: translateY(-2px);
+}
+
+/* HOLIDAYS */
+
+.holiday-years {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 22px 0 28px;
+}
+
+.holiday-year-button {
+    position: relative;
+    min-height: 105px;
+    width: 100%;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #0D291D, #07170F);
+    color: #D1FAE5;
+    font-size: 25px;
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.holiday-year-button::before {
+    content: "РІК СВЯТ";
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #6B9D82;
+    order: 2;
+}
+
+.holiday-year-button::after {
+    content: "↗";
+    position: absolute;
+    right: 17px;
+    top: 17px;
+    font-size: 19px;
+    color: #34D399;
+}
+
+.holiday-year-button:hover {
+    transform: translateY(-4px);
+    border-color: #10B981;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.13);
+}
+
+.holiday-year-button.active {
+    border-color: #10B981;
+    background: linear-gradient(145deg, #075C40, #0A3020);
+    color: white;
+}
+
+.holiday-year-button.active::after {
+    content: "✓";
+}
+
+.holiday-year-heading {
+    margin-bottom: 18px;
+    color: #6EE7B7;
+    font-size: 21px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.holiday-card {
+    padding: 16px;
+    margin-bottom: 11px;
+    border: 1px solid rgba(16, 185, 129, 0.15);
+    border-left: 4px solid #10B981;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #0C291C, #091B12);
+}
+
+.holiday-card h3 {
+    color: #E8FFF3;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.holiday-card p {
+    color: #6EE7B7;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 28px;
+    color: #638B73;
+    font-size: 14px;
+}
+
+/* FOCUS */
+
+button:focus-visible {
+    outline: 2px solid var(--emerald-light);
+    outline-offset: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 0 5%;
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .product-name {
+        font-size: 15px;
+    }
+
+    .container {
+        width: calc(100% - 24px);
+        margin: 30px auto;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .calendar,
+    .events,
+    .holidays {
+        padding: 15px;
+    }
+
+    .calendar-top h2 {
+        font-size: 19px;
+    }
+
+    .calendar-top button {
+        min-width: 42px;
+        padding: 7px 12px;
+    }
+
+    .view-controls {
+        gap: 7px;
+    }
+
+    .view-btn {
+        padding: 10px 13px;
+        font-size: 13px;
+    }
+
+    .weekdays,
+    .days {
+        gap: 4px;
+    }
+
+    .days div {
+        min-height: 42px;
+        font-size: 13px;
+    }
+
+    .holiday-years {
+        gap: 9px;
+    }
+
+    .holiday-year-button {
+        min-height: 90px;
+        padding: 13px;
+        font-size: 22px;
+    }
+}
